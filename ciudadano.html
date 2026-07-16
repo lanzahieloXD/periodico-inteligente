@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Ciudadano - Periódico Inteligente</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+body{
+background:#f4f4f4;
+display:block;
+padding:30px;
+}
+
+.contenedor{
+
+max-width:900px;
+margin:auto;
+background:white;
+padding:30px;
+border-radius:15px;
+box-shadow:0 0 20px rgba(0,0,0,.2);
+
+}
+
+h1{
+
+text-align:center;
+color:#b71c1c;
+
+}
+
+p{
+
+text-align:center;
+
+}
+
+input,select,textarea{
+
+width:100%;
+padding:15px;
+margin:10px 0;
+border-radius:8px;
+border:1px solid #ccc;
+font-size:16px;
+
+}
+
+textarea{
+
+height:140px;
+
+}
+
+button{
+
+width:100%;
+padding:18px;
+font-size:18px;
+background:#c62828;
+color:white;
+border:none;
+border-radius:10px;
+cursor:pointer;
+
+}
+
+button:hover{
+
+background:#8e0000;
+
+}
+
+.tarjeta{
+
+background:#fafafa;
+padding:20px;
+margin-top:25px;
+border-radius:10px;
+
+}
+
+#resultado{
+
+display:none;
+
+}
+
+.estado{
+
+font-size:22px;
+color:green;
+font-weight:bold;
+text-align:center;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="contenedor">
+
+<h1>📰 Periódico Inteligente</h1>
+
+<p>
+
+Complete el siguiente formulario para reportar un problema,
+una noticia o un evento cultural.
+
+</p>
+
+<div class="tarjeta">
+
+<label>Nombre</label>
+
+<input type="text" id="nombre">
+
+<label>Departamento</label>
+
+<select id="departamento">
+
+<option>Lima</option>
+
+<option>Cusco</option>
+
+<option>Arequipa</option>
+
+<option>Piura</option>
+
+<option>Puno</option>
+
+<option>Loreto</option>
+
+<option>Junín</option>
+
+<option>La Libertad</option>
+
+<option>Ancash</option>
+
+</select>
+
+<label>Tipo de reporte</label>
+
+<select id="tipo">
+
+<option>Problema ciudadano</option>
+
+<option>Evento cultural</option>
+
+<option>Tradición</option>
+
+<option>Noticia local</option>
+
+</select>
+
+<label>Describe lo sucedido</label>
+
+<textarea id="descripcion"></textarea>
+
+<label>Suba una fotografía</label>
+
+<input type="file">
+
+<button onclick="enviar()">
+
+Enviar reporte
+
+</button>
+
+</div>
+
+<div id="resultado" class="tarjeta">
+
+<h2 style="text-align:center;">🤖 Inteligencia Artificial</h2>
+
+<p class="estado">
+
+Analizando información...
+
+</p>
+
+<p id="institucion"></p>
+
+<p id="prioridad"></p>
+
+<p style="text-align:center;">
+
+✅ Reporte enviado correctamente.
+
+</p>
+
+</div>
+
+</div>
+
+<script>
+
+function enviar(){
+
+document.getElementById("resultado").style.display="block";
+
+setTimeout(function(){
+
+document.querySelector(".estado").innerHTML="✔ Reporte Analizado";
+
+document.getElementById("institucion").innerHTML="<b>Institución asignada:</b> Municipalidad correspondiente.";
+
+document.getElementById("prioridad").innerHTML="<b>Prioridad detectada:</b> Media.";
+
+},2000);
+
+}
+
+</script>
+
+</body>
+
+</html>
